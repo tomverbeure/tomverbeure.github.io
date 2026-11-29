@@ -18,9 +18,9 @@ non-volatile SRAM (NVSRAM) and real-time clock (RTC) devices from Dallas Semicon
 
 They're a scrouge of the industry, because when the battery fails, as it inevitably will, 
 the test equipment usually goes down with it. And if you expected the software to deal with 
-these failure gracefully, you'd be badly mistaken.
+these failures gracefully, you'd be badly mistaken.
 
-Fixing these battery failures usually requires 2 steps:
+A fix usually requires 2 steps:
 
 * Fixing the NVSRAM hardware
 
@@ -29,24 +29,29 @@ Fixing these battery failures usually requires 2 steps:
   tool to remove the failed battery from the chip package, and solder in a CR2032 battery
   holder in place.
 
+  If you don't want to expose the PCB to the intense vibrations of the Dremel, this also
+  requires desoldering the Dallas chip, which in turn requires disassembly of the whole
+  machine.
+
 * Filling the NVSRAM with valid contents
 
   Replacing the battery itself is often not enough: in many cases, an NVSRAM with blank
   or random contents won't revive the instrument and you need to reprogram it before it 
   works again.
 
-The TDS3000(B) series is no different. It uses a Dallas DS-1724W with almost 2 KB
-of SRAM[^2kb] and an RTC. Unlike some other Tektronix oscilloscopes like the TDS420 the
-TDS3000 doesn't store crucial calibration data in NVSRAM, but random data can still prevent
+Tektronix TDS3000(B) oscilloscopes are no different. They use a Dallas DS-1724W with almost 
+2 KB of SRAM[^2kb] and an RTC. Unlike some other Tektronix oscilloscopes, 
+like [the TDS420 that I played with some years ago](/2020/07/11/Option-Hacking-the-Tektronix-TDS-420A.html), 
+a TDS3000 doesn't store crucial calibration data in NVSRAM, but random data can still prevent
 the scope from booting in a workable state.
 
 [^2kb]: *almost* 2KB, because of the 2048 addresses, 8 are used for the RTC registers.
 
-There are other ways of fixing TDS3000 NVSRAM issues. User sicco on the EEVBlog forum designed
-an expansion board that has a Dallas DS1744W on it. To divert access from the DS1742W on the
-motherboard, he first cut chip-select nCS2 on the motherboard and rerouted it so a chip-select
-on the expansion connector. Since that's too distructive, he later modified the memory map
-configuration code of the the boot initialization phase so create the same effect.
+There are other ways to fix TDS3000 NVSRAM issues. User sicco on the EEVBlog forum designed
+an expansion board that has a Dallas DS1744W on it. To divert CPU access from the motherboard 
+DS1742W to the DS1744W, he first cut chip-select nCS2 on the motherboard and rerouted it so a 
+chip-select on the expansion connector. But since that's too distructive, he later modified 
+the memory map configuration code of the the boot initialization phase so create the same effect.
 
 It's a valid approach that works, but it still has some downsides:
 
@@ -58,11 +63,14 @@ It's a valid approach that works, but it still has some downsides:
 
 In this blog post, I introduce the TDS3K Cordyceps expansion board. It replaces the DS1742W 
 NVSRAM, add a 3.125 Mbps serial port for SCPI remote control, makes the VxWorks debug console
-output available over USB and more.
+output available over USB and more. 
+
 
 All of that is done without making a single modification to the scope itself: you plug
 in the board and it just works. Remove the board and the scope goes back how it used to 
 be... but why would you?
+
+It's much cheaper too: just $20 in components + the PCB.
 
 # What's in a Name? 
 
@@ -70,9 +78,8 @@ Cordyceps are ascomycyte fungi that act as entomopathogenic endoparasitoids, or 
 Google told me at some point. The key part is that they are parasite fungi that
 infect their host to change the host's behavior. 
 
-This is exactly what my board does: it has a Raspberry RP2350B that can influence
-the behavior of the host PowerPC CPU that resides in the MPC860 PowerQuicc SOC of
-the oscilloscopes.
+This is exactly what my board does: it has a Raspberry RP2350B that can change
+the behavior of the host PowerPC CPU inside the MPC860 PowerQuicc SOC of the oscilloscope.
 
 # The Magic of Background Debug Mode 
 
@@ -80,7 +87,7 @@ The Cordyceps does its magic thanks to the Background Debug Mode (BDM) on-chip d
 interface that resides on the expansion connector. BDM is similar to the on-chip debug
 infrastructure that modern CPUs offer through JTAG.
 
-BDM offers the following features:
+It offers the following features:
 
 * halt and restart the CPU
 * make the CPU execute any instruction
@@ -89,21 +96,21 @@ BDM offers the following features:
 * set a watchpoint
 
 Features like this are normally used to implement the backend of an on-chip debugging 
-system, like those used by GDB, but nothing prevents one to have another CPU abuse it
-to temporarily over control and infect the host system.
+system, like those used by GDB, but nothing prevents one to have another, parasite, CPU 
+abuse it to temporarily take over control and infect the host system.
 
 On Cordyceps, the RP2350B uses all these features to:
 
-* it sets watchpoints to observe configuration register reads, modify the result,
+* set watchpoints to observe configuration register reads, modify the result,
   and continue.
-* it sets breakpoints to intercept execution after firmware is loaded.
-* it reprograms memory map configuration register to reroute traffic from one chip
+* set breakpoints to intercept execution after firmware is loaded.
+* reprogram memory map configuration registers to reroute traffic from one chip
   to a different one.
-* it applies patches to the firmware to change behavior.
-* it loads small auxiliary code to create fast parallel bypass data paths between
+* apply patches to the firmware to change behavior.
+* load small auxiliary code to create fast parallel bypass data paths between
   the RP2350 and the main CPU.
 
-While using the BDM port to make this happen is definitely a hack, I also find it
+While using the BDM port to make this happen is definitely a hack, I find it
 an incredibly elegant way to achieve outcomes that wouldn't otherwise be possible.
 
 # The TDS3K Cordyceps PCB
@@ -113,13 +120,14 @@ RP2350B. It has the following components:
 
 * 100-pin connector into the TDS3000(B) expansion slot
 
-  Instead of a real connector that costs $10, I'm using etched metal fingers of the
-  PCB instead: a 1.6mm thick PCB fits right in.
+  Instead of an expensive [TE Connectivity 1-1734099-0](https://www.te.com/en/product-1-1734099-0.html) 
+  connector, I'm following sicco's design and use metal fingers that are
+  etched the PCB instead: a 1.6mm thick PCB fits right in.
 
   The PCB routes the following interfaces to the RP2350:
 
   * BDM debug signals
-  * MPC860 CPU bus
+  * MPC860 CPU bus (8 bits of data only)
   * SCPI serial port
   * VxWorks console serial port
   * Ethernet Serial Network Interface (SNI)
@@ -129,23 +137,25 @@ RP2350B. It has the following components:
   3.125 Mbps serial port to USB SCPI channel, the incremental benefit of this is minor
   and hasn't been implemented yet.
 
-* Waveshare Core2350B module
+* [Waveshare Core2350B module](https://www.waveshare.com/core2350b.htm)
+
+  ![Waveshare Core2350B module](/assets/tds3052/cordyceps/Core2350B0.jpg)
 
   I chose a module instead of a raw RP2350B because it makes soldering the board possible
   by those who don't have a lot of experience with fine-pitch pins. The Core2350B
   provides access to all 48 GPIOs, has a 16 MB serial flash, and an optional serial
   PSRAM, though that's currently unused.
 
-  The basic module lacks a USB connector, though one can be attached over a flex cable
-  and a small USB daughterboard. 
+  The basic module lacks a USB connector, which is a feature if you want the connector
+  to be placed elsewhere, though one buy a small USB daughterboard and connect it
+  to the module with a flex cable.
 
-  The module is cheap too, just $7 for the version without PSRAM.
-
+  The module is cheap too: just $7 for the version without PSRAM.
 
 * Real-Time Clock
 
-  An NXP PCF8563 chip keeps track of date and time, powered by a replacable CR2032
-  battery.
+  An [NXP PCF8563](https://www.nxp.com/products/PCF8563) keeps track of date and time, 
+  powered by a replacable CR2032 battery.
 
 * USB-C connector
 
@@ -154,7 +164,8 @@ RP2350B. It has the following components:
 * SDcard slot
 
   The footprint for an SDcard slot is present, but that's currently unpopulated and
-  untested: plugging in a USB cable is easier.
+  untested: plugging in a USB cable is easier. The SDIO interface is multipled
+  with the BDM interface on the way to the RP2350B.
 
 * BOOTSEL and RUN buttons
 
@@ -186,7 +197,11 @@ had to respin the board:
 
   A 1mm pitch would have been better, there's plenty of empty space on the board.
 
-# AI-free Firmware
+* Remove SDcard support altogether
+
+  That way, the multiplexer isn't even needed!
+
+# AI-free Design
 
 The current version of Cordyceps is free of AI generated assets:
 
@@ -198,26 +213,48 @@ The current version of Cordyceps is free of AI generated assets:
   on a TDS3000-non-B version, was gathered from the EEVblog forum or by using Ghidra.
 * I also learned a lot from the sicco's BDM control firmware.
 
-The feature set that is described here doesn't requires hardcore reverse engineering
-work: watchpoints and step-by-step debugging get you there quickly, and the firmware
-patches are just a handful of instructions. One of the goals of this project was to
-learn to write USB device code and PIO assembler. AI is *excellent* at slopping this,
-but it would have been less fun and defeated the point.
+Thanks to the BDM interface, the feature set that is described here doesn't requires 
+hardcore reverse engineering work: watchpoints and step-by-step debugging get you quickly
+where you need to be, and the firmware patches are just a handful of instructions. 
+One of the goals of this project was to learn to write USB device code and PIO assembler. 
+AI is *excellent* at slopping this, but it would have been less fun and defeated the point.
 
-That said, I have a separate project, TDS3Kplus which adds extensive new TSD3000(B)
-features that required reverse-engineering hundreds of functions, which was AI assisted. 
-Cordyceps works with standard Tektronix firwmare v3.41 and does not rely on TDS3Kplus, 
-though it could use TDS3Kplus firmware.
+That said, my TDS3Kplus project is firmware that adds new TSD3000(B) features. Its creation
+was AI assisted. 
+
+Cordyceps only works with the standard Tektronix firmware v3.41 and doesn't use TDS3Kplus.
 
 # Current Cordyceps Software Features
 
 The feature set of Cordyceps is in flux and really a matter of imagination. Right now,
 it has the following features:
 
-* 3.125 Mbps USB serial port
-* Extended VxWorks console USB serial port
 * Dallas DS1742W emulation
+
+  The feature that started it all. All DS1742W transactions are diverted
+  to the RP2350, which emulates both the SRAM and the RTC behavior. Whenever
+  that SRAM is updated, the new data is stored in flash memory, so no battery
+  is needed for that. Only RTC data is kept with battery.
+
+  It is possible to run Cordyceps without RTC functionality though: when
+  the PCF8563 doesn't respond to I2C requests, a date and time of January
+  1st, 2000 is returned instead.
+
+* 3.125 Mbps USB serial port
+
+  This is the limit for TDS3000 scopes. It's possible to crank this up to
+  6.250 Mbps on the B version.
+
+* Extended VxWorks console USB serial port
+
+  In addition to the regular VxWork console log, this port is also used
+  to receive command from the host PC, to check status, configure the board
+  etc.
+
 * Software option enablement
+
+  Options TDS3VID, TDS3AAM, TDS3LIM and TDS3TMT are enabled. An I2C dongle
+  to enable them isn't needed anymore.
 
 The following features are coming:
 
