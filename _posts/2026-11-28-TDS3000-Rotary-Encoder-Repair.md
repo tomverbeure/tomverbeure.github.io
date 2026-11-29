@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Tektronix TDS3000(B) Rotary Encoder Repair
-date:   2026-11-29 00:00:00 -1000
+date:   2026-11-28 00:00:00 -1000
 categories:
 ---
 
