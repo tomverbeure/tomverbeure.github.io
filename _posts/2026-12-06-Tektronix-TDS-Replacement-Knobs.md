@@ -47,7 +47,7 @@ I tried it, painted it, and it came close. But the knob indentations are round
 instead of square and they don't flow over into the front of the knob. If you didn't know 
 any better, you could be tricked, but... not good enough for me.
 
-I want buttons that are so close to the original that the only thing that gives it away
+I wanted knobs that are so close to the original that the only thing that gives it away
 is that they're only slightly off color, and maybe with a different feel to it. 
 
 This is the result:
@@ -68,6 +68,9 @@ Tektronix devices, though the color that I use here may not be quite right. They
 not compatible with TDS500, 600 and 700 series though.
 
 # From FreeCAD to SolidCraft
+
+*You can skip to the [next section](#le-big-knob-and-a-small-one-too) this if you don't 
+care about what software they were designed with.*
 
 Since I couldn't find any model that was good enough, a DIY design was the next option. 
 I've spent probably a hundred hours on FreeCAD when designing my LED ball, many of those
@@ -111,7 +114,7 @@ from older versions can always be read by later versions.
 *I wish there were something like SolidCraft that was coded without AI, but when even Linux and
 FreeCAD have embraced AI contributions, I think that train has left the station.*
 
-# Le Big Small Knob and a Small One Too
+# Le Big Knob and a Small One Too
 
 I used that better small knob design to get some dimensions and design ideas and went to work.
 A lot of trial and error later, I ended up with this:
