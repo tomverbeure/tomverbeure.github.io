@@ -345,7 +345,8 @@ STEP files for the 4 models. Any 3D printer should be able to use these:
 * [Big knob outside: `teknob_big_outside.step`](/assets/tds3052/knobs/teknob_big_outside.step)
 * [Big knob center: `teknob_big_center.step`](/assets/tds3052/knobs/teknob_big_center.step)
 * [Small knob: `teknob_small.step`](/assets/tds3052/knobs/teknob_small.step)
-* [Knob holder: `knob_holder.step`](/assets/tds3052/knobs/knob_holder.step)
+* [Knob holder frame: `knob_holder_frame.step`](/assets/tds3052/knobs/knob_holder_frame.step)
+* [Knob holder foot: `knob_holder_foot.step`](/assets/tds3052/knobs/knob_holder_foot.step)
 
 3MF files for 4 big knobs and 5 small knobs arranged together. Just load this in your slicer,
 set the layer heights as small as possible, and print:
