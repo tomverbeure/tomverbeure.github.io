@@ -355,6 +355,8 @@ set the layer heights as small as possible, and print:
 
   ![4 big and 5 small knobs](/assets/tds3052/knobs/teknob_4big_5small.jpg)
 
+* [3mf file for the knob holder frame and 4 feet: `knob_holder_frame_4feet.3mf`](/assets/tds3052/knobs/knob_holder_frame_4feet.3mf)
+
 The files are also available on [Printables.com](https://www.printables.com):
 
 * [Tektronix TDS Knobs](https://www.printables.com/model/1945100-tektronix-tds-knobs)
