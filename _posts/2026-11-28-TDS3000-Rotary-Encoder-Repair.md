@@ -122,6 +122,8 @@ I transplanted the knobs of my TDS3052 to the TDS3014B:
 
 ![Scope after repair](/assets/tds3052/knob_repair/scope_after_repair.jpg)
 
+*All words in this blog post were written by a human.*
+
 
 # References
 

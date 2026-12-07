@@ -80,20 +80,22 @@ of the design with the horribly inconsistent FreeCAD Python API.
 For my second LED cube, I used [Onshape](https://www.onshape.com/en/) instead. It was a 
 revelation and made me realize that maybe I wasn't the problem after all. But Onshape is 
 a commercial tool, and while it's free for non-commercial use, I'd still prefer something 
-open.
+open source.
 
 Enters the stage: [SolidCraft](https://solidcraft.io).
 
 [![SolidCraft](/assets/tds3052/knobs/solidcraft.jpg)](/assets/tds3052/knobs/solidcraft.jpg)
 *(Click to enlarge)*
 
-SolidCraft is one of the many new AI-coded software tools[^mitcad]. Many of those are of questionable 
-quality, a pretty looking GUI with little substance and no developer community behind
-it. SolidCraft is different: in less than 2 months (!) since it was started, it has
-seen an astonishing 29,000 GitHub commits[^github_overload]. It has a GUI that closely resembles 
-Fusion360, uses a Rust translation of SMLib, a decades old commerical geometric modelling kernel 
-that was recently made open source, and works for Windows, MacOS, Linux and, like Onshape, as a web 
-application. Despite its young age, it far exceeds the needs of a CAD noob like yours truly.
+SolidCraft is one of the many new AI-coded software tools[^mitcad]. These are of questionable 
+quality, a pretty looking GUI with little substance, and no developer community behind
+it. SolidCraft is different: in less than the 2 months (!) since it was started, it has
+seen an astonishing 29,000 GitHub commits[^github_overload], a number that often goes up
+by 1000 per day. It has a GUI that closely resembles Fusion360, uses a Rust translation of 
+SMLib, a decades old commerical geometric modelling kernel that was recently made open source, 
+and works for Windows, MacOS, Linux and, like Onshape, as 
+[a web application](https://app.solidcraft.io). 
+Despite its young age, it far exceeds the needs of a CAD noob like yours truly.
 
 [^mitcad]: [Mitcad](https://mitcad.org) is another AI-coded open-source parametric 3D CAD 
            application that's going neck and neck against SolidCraft. Go to their respective websites
@@ -123,17 +125,17 @@ A lot of trial and error later, I ended up with this:
 *(Click to enlarge)*
 
 The original TDS knobs have a center shaft that sticks 1 mm out of the bottom
-plane. When mounted on the scope, the shaft prevents that the main bottom of the knob 
-presses against the front panel.
+plane. When mounted on the scope, the shaft prevents that the bottom surface of the knob 
+rubs against the front panel.
 
-One could achieve the same result by limiting the depth of the shaft hole in the main
+One could achieve the same result by limiting the depth of the shaft hole in the
 knob body so that the scope shaft doesn't go deeper, but I decided to stay true to
 the original design:
 
 ![Teknob Big Center Shaft](/assets/tds3052/knobs/teknob_big_center_shaft.png)
 
-A consequence is that big knob consists of 2 parts to avoid having an unsupported bottom
-surface or using supports.
+A consequence is that the large knob consists of 2 parts to avoid having an unsupported bottom
+surface or using supports for 3D printing.
 
 One of the huge disadvantages of FreeCAD is the convoluted way to handle multiple
 objects with the same sketch. It's *possible* to do it, but there are non-intuitive
@@ -197,10 +199,10 @@ Here's what works for me:
 
 * Use a circular pattern for the front of the knob.
 
-  This way, the front of the knob has a uniform appearance from all angle, which makes
-  it easier to sand.
+  This way, the front of the knob has a uniform appearance from all angles, which makes
+  sanding easier.
 
-* Sand only the top with 300-grit sand paper.
+* Sand only the top, with 300-grit sand paper.
 
   The front of the knob is slightly curved. When printing, this creates visible
   circular artifacts that can't be hidden with 2 coats of paint, even with a 0.08 mm
@@ -230,16 +232,16 @@ Here's what works for me:
 
   I had the knob lying on a letter-sized piece of paper and was afraid to paint
   the floor of my garage, so my movements were limited and too much paint was
-  deposited on the knob. The proper technique is as follows: start painting
+  deposited on top of the knob. The proper technique is as follows: start painting
   while pointing left or right of the knob, then move across the object in a swift
   motion. It's also critical that you keep the bottle far enough away from the 
   objects, otherwise too much paint will accumulate in one go. I kept a distance
   of around 15".
 
   Also try to spray horizontally, with the front of the knob pointing upwards,
-  so that the amount of paint on the knob is reduced. To cover all the sides of the
-  knob, you have to spray from 4 different angles, so don't worry about it: that
-  front will get its fair share of paint no matter what.
+  so that the amount of paint on top of the knob is again reduced. To cover all 
+  the sides of the knob, you have to spray from 4 different angles, so don't worry 
+  about it: that front will get its fair share of paint no matter what.
 
 * Apply multiple coats of paint.
 
@@ -265,13 +267,13 @@ Here's what works for me:
 
   ![Paint station and knob holder painting stand](/assets/tds3052/knobs/paint_station.jpg)
 
-  I went through 2 knob holder iterations. The first one had a filled horizontal surface
+  I went through 2 knob holder iterations. The first one had a solid horizontal surface
   that lay on the cardboard. This was bad for 2 reasons: the paint made it stick
   to the surface, and the filled surface increased the amount of paint that you'd take
-  inside a warmer room, and with it the amount of nasty chemicals.
+  inside your house to a warmer room, and with it the amount of nasty chemicals.
 
   In the second iteration, the holder has 4 feet that lift it from the surface, and
-  the horizontal plane is a lattice structure.
+  the horizontal plane is a thin lattice structure.
 
 * You only need 1 can of spray paint.
 
@@ -288,10 +290,13 @@ Here's what works for me:
   Do yourself a favor and do the spray painting outside or in a well ventilated room.
   At first, I did the painting in a 2 car garage, but even there the chemical smell would
   linger for a whole day. I eventually did the spray painting outside (cold!) but immediately
-  moved the holder with the knobs inside to get the right drying temperature.
+  moved the holder with the knobs inside to dry them at room temperature.[^can_temp]
 
   Even inside, it's better to let the knobs dry in a well ventilated room because chemical
   vapors will still be released while drying.
+
+[^can_temp]: I also took the can of spray paint inside as well, to make sure that the paint
+             in the can stayed at room temperature too.
 
 * Create more knobs than needed.
 
@@ -310,6 +315,7 @@ care.
   inside the outside part so that the outer part can rotate while the center part remains
   stationary.
 * only a little bit of glue must be applied *on the outside will of the center part*.
+
   **You need to avoid that any glue ends up at the center bottom of the outer part hole!**
 
 # The End Result
@@ -324,12 +330,11 @@ with all new ones:
 *(Click to enlarge)*
 
 I'm very happy with the result: the new knobs are gorgeous and look just like the original. 
-Not having collected years of dust and/or finger grime, they're cleaner too. The color is slightly 
-off, but even the original front panel already has multiple shades of gray; one additional shade 
-doesn't detract.
+And with not having collected years of dust and/or finger grime, they're cleaner too. The color 
+is slightly off, but the original front panel already has multiple shades of gray; one additional 
+shade doesn't detract.
 
 *All words in this blog post were written by a human.*
-
 
 # References
 
