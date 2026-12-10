@@ -292,5 +292,7 @@ across.  While the vertical line is visible and a bit detracting if you're a per
 doesn't prevent normal usage of the scope. I reached out to the seller; they've promised to send 
 a replacement.
 
+*All words in this blog post were written by a human.*
+
 # Footnotes
 
