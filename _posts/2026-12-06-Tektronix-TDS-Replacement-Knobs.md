@@ -64,8 +64,18 @@ comparison. One of my TDS3000 scopes will get all original knobs, the other only
 new knobs so that the difference is even less obvious.
 
 While I created these knobs for my TDS3052 and TDS3014B, the 3D design works for many
-Tektronix devices, though the color that I use here may not be quite right. They are
-not compatible with TDS500, 600 and 700 series though.
+Tektronix devices[^compatible], though the color and finish[^finish] that I use here may not be quite right. 
+They are not compatible with TDS500, 600 and 700 series though.
+
+[^finish]: The original knobs on my [TDS7104](/2026/08/23/Tektronix-TDS7104-Refurbishing.html) 
+           had the same mechanical design, but they had thin, transparant, rubberized layer on 
+           top of it, that's easier to get dirty and much harder to clean.
+
+[^compatible]: Here's a non-exhaustive list of device families with knobs that have the same
+               mechanical design: TDS200, TDS1000, TDS2000, TDS3000, TDS3000B, TDS3000C, 
+               TDS5000, TDS5000B, TDS7000, CSA7000, TDS8000, CSA8000, TLA700, TLA7000.
+               There are other devices, such as the DP2000 series, with the same D-shaft 
+               on which the knobs will fit even if the mechanical design is a bit different.
 
 # From FreeCAD to SolidCraft
 
