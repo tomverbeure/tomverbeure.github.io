@@ -27,11 +27,15 @@ A fix usually requires 2 steps:
   Since most of these Dallas chips have been end-of-lifed many years ago, there are no
   exact replacements anymore, so a common fix is to use destructive force: use a Dremel
   tool to remove the failed battery from the chip package, and solder in a CR2032 battery
-  holder in place.
+  holder in place. If you don't want to expose the PCB to the intense vibrations of the Dremel, 
+  this also requires desoldering the Dallas chip, which in turn requires disassembly of the 
+  whole machine.
 
-  If you don't want to expose the PCB to the intense vibrations of the Dremel, this also
-  requires desoldering the Dallas chip, which in turn requires disassembly of the whole
-  machine.
+  You could also replace the existing device, if you can find a suitable replacement.
+  [Glitch Works](https://www.tindie.com/stores/glitchwrks/#store-section-products) has a
+  bunch of emulated variants, like this 
+  [DS1742W clone](https://www.tindie.com/products/glitchwrks/glitch-works-gw-1742w-1-dallas-ds1742w-replacement/).
+  This of course still requires desoldering the original one.
 
 * Filling the NVSRAM with valid contents
 
@@ -39,7 +43,7 @@ A fix usually requires 2 steps:
   or random contents won't revive the instrument and you need to reprogram it before it 
   works again.
 
-Tektronix TDS3000(B) oscilloscopes are no different. They use a Dallas DS-1724W with almost 
+Tektronix TDS3000(B) oscilloscopes are no different. They use a Dallas DS1724W with almost 
 2 KB of SRAM[^2kb] and an RTC. Unlike some other Tektronix oscilloscopes, 
 like [the TDS420 that I played with some years ago](/2020/07/11/Option-Hacking-the-Tektronix-TDS-420A.html), 
 a TDS3000 doesn't store crucial calibration data in NVSRAM, but random data can still prevent
@@ -78,8 +82,16 @@ Cordyceps are ascomycyte fungi that act as entomopathogenic endoparasitoids, or 
 Google told me at some point. The key part is that they are parasite fungi that
 infect their host to change the host's behavior. 
 
-This is exactly what my board does: it has a Raspberry RP2350B that can change
-the behavior of the host PowerPC CPU inside the MPC860 PowerQuicc SOC of the oscilloscope.
+It gets better! As reported by 
+[NAD+ Aging Science](https://www.nad.com/news/cordycep-mushroom-molecule-prolongs-lifespan-if-taken-at-correct-time-new-study-shows):
+
+> ... a new study shows that 50 milligrams of cordycepin prolongs the lifespan of mice while 
+> counteracting several important features of aging, including altered hormone levels, weight 
+> gain, muscle weakness, heart malfunction, metabolic dysregulation, and cognitive impairment.*
+
+This is exactly what my board does: it has a Raspberry RP2350B that can change the behavior 
+of the host PowerPC CPU inside the MPC860 PowerQuicc SOC of the oscilloscope, and by doing
+so it can expand features and extended its life.
 
 # The Magic of Background Debug Mode 
 
